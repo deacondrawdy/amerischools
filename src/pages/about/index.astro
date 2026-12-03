@@ -1,20 +1,26 @@
 ---
-// About page: hero, scroll-lit mission, vision pillars, key-features spotlight,
+// About page: hero, scroll-lit mission + values, vision pillars, the Starfish Story, key-features spotlight,
 // history timeline, leadership and a visit CTA. Copy lives in src/data/about.ts.
 import {
-  ArrowRight, CalendarDays, Compass, Eye, Globe, Heart, HeartHandshake, Laptop, Layers, Mountain,
-  Palette, ShieldCheck, Target, Trees, UsersRound,
+  ArrowRight, BadgeCheck, CalendarDays, Compass, Eye, Flag, Handshake, Heart, HeartHandshake, Hourglass,
+  Laptop, Layers, Lightbulb, Mountain, Palette, Scale, ShieldCheck, Shuffle, Target, Trees, UsersRound,
 } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import seal from '../../assets/amerischools-seal.png';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ImageSlot from '../../components/ImageSlot.astro';
 import HistoryTimeline from '../../components/HistoryTimeline.astro';
 import Reveal from '../../components/Reveal.astro';
-import { faculty, features, intro, mission, pillars, values } from '../../data/about';
+import { faculty, features, intro, mission, pillars, starfish, tagline, values } from '../../data/about';
 import { foundedYear } from '../../data/history';
 import { campuses, site } from '../../data/site';
 import { noWidow } from '../../lib/text';
 
-const valueIcons = { heart: Heart, globe: Globe, target: Target, shield: ShieldCheck };
+const valueIcons = {
+  flag: Flag, heart: Heart, lightbulb: Lightbulb, users: UsersRound, shuffle: Shuffle, shield: ShieldCheck,
+  palette: Palette, handshake: Handshake, badge: BadgeCheck, heartHandshake: HeartHandshake, target: Target,
+  scale: Scale, hourglass: Hourglass,
+};
 const pillarIcons = { eye: Eye, compass: Compass };
 const featureIcons = {
   layers: Layers, users: UsersRound, heart: HeartHandshake, trees: Trees, laptop: Laptop, palette: Palette, mountain: Mountain,
@@ -25,7 +31,7 @@ const highlights = ['Tuition-free', 'Grades K–8', `${campuses.length} Arizona 
 ---
 <BaseLayout
   title={`About Us | ${site.name}`}
-  description="AmeriSchools Academy develops lifelong learners who are compassionate, culturally sensitive, effective and responsible citizens. Tuition-free K–8 charter schools in Arizona since 1997."
+  description="AmeriSchools Academy empowers students through personalized education in a family-like community that celebrates diversity and critical thinking. Tuition-free K–8 charter schools in Arizona since 1997."
 >
   <Reveal />
 
@@ -81,16 +87,17 @@ const highlights = ['Tuition-free', 'Grades K–8', `${campuses.length} Arizona 
   <section class="bg-navy-900 py-20 text-white lg:py-28" aria-labelledby="mission-heading" data-mission>
     <div class="container-site">
       <h2 id="mission-heading" class="eyebrow text-sun-400!">Our Mission</h2>
-      <p class="mt-5 max-w-5xl font-display text-3xl leading-tight font-semibold text-white sm:text-4xl lg:text-[3.25rem]">
+      <p class="mt-5 max-w-5xl font-display text-2xl leading-snug font-semibold text-white sm:text-3xl lg:text-[2.35rem]">
         {mission.split(' ').map((w) => <span class="word">{w} </span>)}
       </p>
-      <ul class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <h3 class="eyebrow mt-16 text-sun-400!">Our Values</h3>
+      <ul class="mt-5 flex flex-wrap gap-3">
         {values.map(({ icon, label }, i) => {
           const Icon = valueIcons[icon];
           return (
-            <li data-reveal style={`--d:${i * 90}ms`} class="value flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun-400/15 text-sun-400">
-                <Icon class="h-5 w-5" aria-hidden="true" />
+            <li data-reveal style={`--d:${i * 50}ms`} class="value flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-2 pr-5 pl-2">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sun-400/15 text-sun-400">
+                <Icon class="h-4 w-4" aria-hidden="true" />
               </span>
               <span class="font-display text-lg font-semibold">{label}</span>
             </li>
@@ -116,6 +123,28 @@ const highlights = ['Tuition-free', 'Grades K–8', `${campuses.length} Arizona 
           </article>
         );
       })}
+    </div>
+  </section>
+
+  <!-- Making a Difference: the Starfish Story -->
+  <section class="pb-16 lg:pb-24" aria-labelledby="starfish-heading">
+    <div class="container-site">
+      <div data-reveal class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-navy-900 p-8 text-white shadow-lg sm:p-12 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-14 lg:p-16">
+        <div aria-hidden="true" class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-sun-400/20 blur-3xl"></div>
+        <div class="relative">
+          <Image src={seal} alt="AmeriSchools Academy Excellence seal" widths={[160, 320]} sizes="160px" class="h-32 w-32 sm:h-40 sm:w-40" />
+          <p class="eyebrow mt-8 text-sun-400!">{tagline}</p>
+          <h2 id="starfish-heading" class="mt-2 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">The Starfish Story</h2>
+          <p class="mt-4 text-lg text-sky-100">{noWidow('We believe in making a difference in our students’ lives, one child at a time.')}</p>
+        </div>
+        <figure class="relative mt-10 lg:mt-0">
+          <blockquote class="space-y-4 text-lg leading-relaxed text-sky-50">
+            {starfish.paragraphs.map((t) => <p>{t}</p>)}
+            <p class="pt-2 font-display text-2xl font-bold text-sun-400 sm:text-3xl">{starfish.punchline}</p>
+          </blockquote>
+          <figcaption class="mt-6 text-sm font-semibold tracking-[0.14em] text-sky-200 uppercase">— {starfish.attribution}</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

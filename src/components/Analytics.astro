@@ -26,7 +26,8 @@ const cfg = {
   metaPixelId: t.metaPixelId,
   hubspotForms,
 };
-const hsHost = t.hubspot.region === 'eu1' ? 'js-eu1.hs-scripts.com' : 'js.hs-scripts.com';
+// na1 portals use the bare host; other regions (na2, eu1) are prefixed, e.g. js-na2.hs-scripts.com.
+const hsHost = t.hubspot.region && t.hubspot.region !== 'na1' ? `js-${t.hubspot.region}.hs-scripts.com` : 'js.hs-scripts.com';
 ---
 {gtagId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}></script>}
 {t.hubspot.portalId && <script is:inline id="hs-script-loader" async defer src={`https://${hsHost}/${t.hubspot.portalId}.js`}></script>}
